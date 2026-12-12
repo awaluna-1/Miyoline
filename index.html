@@ -1,0 +1,686 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miyoline - Pesan Antar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .phone-frame {
+            width: 100%;
+            max-width: 430px;
+            min-height: 100dvh;
+            background-color: #ffffff;
+            position: relative;
+            overflow-x: hidden;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 640px) {
+            body {
+                padding: 12px;
+                align-items: center;
+            }
+            .phone-frame {
+                min-height: 0;
+                height: 760px;
+                max-height: calc(100dvh - 24px);
+                border-radius: 36px;
+                box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+                border: 8px solid #1f2937;
+            }
+        }
+        .screen {
+            display: none;
+            width: 100%;
+            flex: 1 0 auto;
+            min-height: 100%;
+            flex-direction: column;
+            box-sizing: border-box;
+            animation: fadeIn 0.25s ease-out;
+        }
+        .screen.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="phone-frame">
+
+    <!-- LAYAR 1: TAMPILAN AWAL -->
+    <div id="screen-1" class="screen active bg-gradient-to-b from-orange-500 via-red-500 to-red-600 text-white p-6 justify-between">
+        <div class="flex justify-center pt-4">
+            <span class="bg-white/20 backdrop-blur-sm text-[11px] font-bold tracking-widest uppercase px-4 py-1.5 rounded-full">
+                <i class="fa-solid fa-fire-flame-curved mr-1.5 text-yellow-300"></i> BUKA SETIAP HARI SENIN-SABTU 
+            </span>
+        </div>
+
+        <div class="flex flex-col items-center text-center my-auto py-6">
+            <div class="w-44 h-44 rounded-full overflow-hidden mb-6 shadow-xl border-4 border-white/30 bg-white/15">
+                <img src="foto1.png" alt="Foto Mie Ayam" class="w-full h-full object-cover">
+            </div>
+
+            <h1 class="text-4xl font-extrabold tracking-tight mb-2">Miyoline</h1>
+            <p class="text-orange-100 text-sm max-w-xs leading-relaxed">
+                Nikmati semangkuk mie ayam asli Wonogiri dengan rasa yang menggugah selera langsung di rumah Anda.
+            </p>
+        </div>
+
+        <div class="w-full mb-3">
+            <button onclick="goToScreen(2)" class="w-full bg-yellow-400 hover:bg-yellow-300 active:scale-95 text-gray-900 font-extrabold text-lg py-4 rounded-2xl shadow-xl transition-all flex items-center justify-center gap-2">
+                <span>Mulai</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYAR 2: HALAMAN UTAMA MENU -->
+    <div id="screen-2" class="screen bg-gray-50 overflow-y-auto">
+        <div class="bg-red-600 text-white p-6 pb-8 rounded-b-3xl shadow-md">
+            <div class="flex justify-between items-center mb-4">
+                <div>
+                    <p class="text-xs text-red-200 font-medium">Selamat Datang di</p>
+                    <h2 class="text-2xl font-extrabold">Layanan Pesan Antar Mie Ayam (MIYOLINE)</h2>
+                </div>
+                <button onclick="goToScreen(1)" class="w-10 h-10 bg-white/15 rounded-xl flex items-center justify-center hover:bg-white/25" title="Kembali ke Awal">
+                    <i class="fa-solid fa-house text-sm"></i>
+                </button>
+            </div>
+            <div class="flex items-center gap-3 text-xs bg-red-700/60 p-3 rounded-2xl">
+                <span class="flex items-center gap-1 text-yellow-300 font-semibold">
+                    <i class="fa-solid fa-star"></i> 4.9 (1.2rb+ Ulasan)
+                </span>
+                <span class="text-red-200">|</span>
+                <span class="flex items-center gap-1">
+                    <i class="fa-solid fa-clock text-yellow-300"></i> 20–30 Menit
+                </span>
+            </div>
+        </div>
+
+        <div class="p-6 flex-grow flex flex-col justify-between gap-6">
+            <div>
+                <div class="bg-white rounded-3xl p-4 shadow-sm border border-gray-100 mb-5">
+                    <div class="relative rounded-2xl overflow-hidden bg-orange-100 h-44 flex items-center justify-center mb-4">
+                        <img src="foto2.jpg.jpeg"
+                             alt="Mie Ayam Spesial"
+                             class="w-full h-full object-cover"
+                             onerror="this.onerror=null; this.src='https://placehold.co/600x400/ea580c/ffffff?text=Pasang+Foto+Sendiri+(foto-mie-ayam.jpg)';">
+                        <span class="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                            Terlaris!
+                        </span>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Mie Ayam Wonogiri</h3>
+                            <p class="text-xs text-gray-500 mt-1">Mie ayam yang disajikan hangat dengan rasa gurih dan kuah kaldu yang nikmat.</p>
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-gray-100 flex justify-between items-center">
+                        <div>
+                            <span class="text-xs text-gray-400 block">Harga</span>
+                            <span class="text-lg font-extrabold text-red-600">Rp 10.000</span>
+                        </div>
+                        <span class="text-xs bg-green-100 text-green-700 font-semibold px-2.5 py-1 rounded-lg">
+                            <i class="fa-solid fa-check-circle mr-1"></i>Tersedia
+                        </span>
+                    </div>
+                </div>
+
+                <!-- List Terpisah 1: Daftar Menu -->
+                <h4 class="text-sm font-bold text-gray-700 mb-2">Daftar Menu:</h4>
+                <div class="grid grid-cols-1 gap-2.5 text-xs mb-4">
+                    <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2.5">
+                            <span class="text-xl">🍜</span>
+                            <div>
+                                <p class="font-bold text-gray-800">Mie Ayam</p>
+                                <p class="text-gray-500">Porsi hangat siap santap</p>
+                            </div>
+                        </div>
+                        <span class="font-extrabold text-red-600 text-sm">Rp 10.000</span>
+                    </div>
+                </div>
+
+                <!-- List Terpisah 2: Daftar Topping -->
+                <h4 class="text-sm font-bold text-gray-700 mb-2">Daftar Topping:</h4>
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center gap-2.5">
+                        <span class="text-xl">🍗</span>
+                        <div>
+                            <p class="font-bold text-gray-800">Ceker</p>
+                            <p class="font-semibold text-red-600">Rp 2.000</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center gap-2.5">
+                        <span class="text-xl">🍘</span>
+                        <div>
+                            <p class="font-bold text-gray-800">Kerupuk</p>
+                            <p class="font-semibold text-red-600">Rp 2.000</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="goToScreen(3)" class="w-full bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-base py-4 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span>Pesan Sekarang</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- LAYAR 3: FORM PEMESANAN -->
+    <div id="screen-3" class="screen bg-gray-50 overflow-y-auto">
+        <div class="bg-white px-6 py-4 border-b border-gray-200 flex items-center gap-3 sticky top-0 z-10">
+            <button onclick="goToScreen(2)" class="w-9 h-9 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-700">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <div>
+                <h2 class="text-lg font-extrabold text-gray-800">Isi Form Pesanan</h2>
+                <p class="text-xs text-gray-500">Pilih menu, jumlah, lalu lengkapi data</p>
+            </div>
+        </div>
+
+        <form id="orderForm" onsubmit="handleOrderSubmit(event)" class="p-6 flex-grow flex flex-col justify-between">
+            <div class="space-y-4">
+                <!-- 1. Pilih Menu Terlebih Dahulu -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                        <i class="fa-solid fa-bowl-food text-red-500 mr-1"></i> 1. Pilih Menu
+                    </label>
+                    <select id="inputMenu" onchange="updateLivePrice()" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none text-sm bg-white">
+                        <option value="Mie Ayam|10000">Mie Ayam - Rp 10.000</option>
+                    </select>
+                </div>
+
+                <!-- 2. Mau Beli Berapa -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                        <i class="fa-solid fa-hashtag text-red-500 mr-1"></i> 2. Mau Beli Berapa?
+                    </label>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="changeQty(-1)" class="w-12 h-12 rounded-xl bg-gray-200 hover:bg-gray-300 active:scale-95 font-bold text-lg text-gray-700 flex items-center justify-center">
+                            -
+                        </button>
+                        <input type="number" id="inputJumlah" value="1" min="1" max="50" onchange="updateLivePrice()" class="w-full text-center py-3 rounded-xl border border-gray-300 font-bold text-base outline-none focus:border-red-500">
+                        <button type="button" onclick="changeQty(1)" class="w-12 h-12 rounded-xl bg-gray-200 hover:bg-gray-300 active:scale-95 font-bold text-lg text-gray-700 flex items-center justify-center">
+                            +
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3. Nama Pemesan -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                        <i class="fa-solid fa-user text-red-500 mr-1"></i> 3. Nama Pemesan
+                    </label>
+                    <input type="text" id="inputNama" required placeholder="Contoh: Rina Sari" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none text-sm bg-white">
+                </div>
+
+                <!-- 4. Metode Kirim -->
+                <div>
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                        <i class="fa-solid fa-motorcycle text-red-500 mr-1"></i> 4. Metode Kirim
+                    </label>
+                    <select id="inputMetode" onchange="toggleAddressField()" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none text-sm bg-white">
+                        <option value="Delivery (Antar Kurir)">Delivery (Antar Kurir)</option>
+                        <option value="Pick Up (Ambil di Tempat)">Pick Up (Ambil di Tempat)</option>
+                    </select>
+                </div>
+
+                <!-- 5. Alamat Pengantaran -->
+                <div id="addressContainer">
+                    <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
+                        <i class="fa-solid fa-location-dot text-red-500 mr-1"></i> 5. Alamat Pengantaran
+                    </label>
+                    <textarea id="inputAlamat" rows="2" required placeholder="Masukkan alamat lengkap atau patokan..." class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:border-red-500 focus:ring-2 focus:ring-red-200 outline-none text-sm bg-white"></textarea>
+                    <p id="addressError" class="hidden text-xs text-red-600 font-semibold mt-1">
+                        <i class="fa-solid fa-circle-exclamation mr-1"></i>Silakan isi alamat pengantaran terlebih dahulu!
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-gray-200">
+                <div class="flex justify-between items-center mb-3 text-sm">
+                    <span class="text-gray-500">Subtotal Item Ini:</span>
+                    <span id="liveSubtotal" class="font-extrabold text-gray-800 text-base">Rp 10.000</span>
+                </div>
+                <button type="submit" class="w-full bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-base py-4 rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2">
+                    <span>Lanjut</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- LAYAR 4: KONFIRMASI TAMBAH TOPPING -->
+    <div id="screen-4" class="screen bg-gray-900/75 backdrop-blur-sm p-6 justify-center items-center">
+        <div class="bg-white w-full rounded-3xl p-6 shadow-2xl text-center">
+            <div class="w-16 h-16 bg-amber-100 text-amber-600 rounded-2xl flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-utensils"></i>
+            </div>
+            <h2 class="text-xl font-extrabold text-gray-800 mb-1">Ingin tambah topping?</h2>
+            <p class="text-xs text-gray-500 mb-4">
+                Pilih topping tambahan jika mau (Ceker Rp 2.000 / Kerupuk Rp 2.000).
+            </p>
+
+            <div id="cartPreviewBox" class="bg-orange-50 border border-orange-200 rounded-2xl p-3.5 text-left text-xs text-gray-700 mb-4 max-h-32 overflow-y-auto space-y-1.5"></div>
+
+            <!-- Panel khusus pilih topping saja -->
+            <div id="toppingPickerBox" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-left mb-5 space-y-3">
+                <p class="text-xs font-bold text-amber-900">Pilih Topping Tambahan:</p>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-amber-100">
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">🍗 Ceker</p>
+                        <p class="text-[11px] text-red-600 font-semibold">Rp 2.000 / porsi</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="changeToppingQty('ceker', -1)" class="w-7 h-7 rounded-lg bg-gray-200 font-bold text-sm">-</button>
+                        <span id="qtyCeker" class="w-5 text-center text-xs font-extrabold">0</span>
+                        <button type="button" onclick="changeToppingQty('ceker', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-sm">+</button>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-amber-100">
+                    <div>
+                        <p class="text-xs font-bold text-gray-800">🍘 Kerupuk</p>
+                        <p class="text-[11px] text-red-600 font-semibold">Rp 2.000 / porsi</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="changeToppingQty('kerupuk', -1)" class="w-7 h-7 rounded-lg bg-gray-200 font-bold text-sm">-</button>
+                        <span id="qtyKerupuk" class="w-5 text-center text-xs font-extrabold">0</span>
+                        <button type="button" onclick="changeToppingQty('kerupuk', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-sm">+</button>
+                    </div>
+                </div>
+                <button type="button" onclick="saveToppingOnly()" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-xs shadow">
+                    Simpan Topping ke Pesanan
+                </button>
+            </div>
+
+            <div id="toppingChoiceButtons" class="grid grid-cols-2 gap-3">
+                <button type="button" onclick="openToppingPicker()" class="py-3.5 px-4 rounded-2xl border-2 border-red-600 text-red-600 hover:bg-red-50 active:scale-95 font-bold text-sm transition-all">
+                    Ya, Tambah
+                </button>
+                <button type="button" onclick="finishOrder()" class="py-3.5 px-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white active:scale-95 font-bold text-sm shadow-md transition-all">
+                    Tidak, Selesai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- LAYAR 5: TERIMA KASIH & STRUK -->
+    <div id="screen-5" class="screen bg-gray-100 overflow-y-auto p-5 justify-between">
+        <div>
+            <div class="text-center mb-4 pt-1">
+                <div class="w-14 h-14 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-2 text-2xl shadow-sm">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h2 class="text-2xl font-extrabold text-gray-800">Terima Kasih!</h2>
+                <p class="text-xs text-gray-500">Pesanan mie ayam Anda sedang diproses</p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-5 shadow-sm border border-dashed border-gray-300 text-xs text-gray-700">
+                <div class="text-center border-b border-dashed border-gray-200 pb-3 mb-3">
+                    <h3 class="font-extrabold text-base text-gray-900 tracking-wide">STRUK MIYOLINE</h3>
+                    <p class="text-gray-400 text-[11px]" id="receiptOrderId">Order #MIE-001</p>
+                    <p class="text-gray-400 text-[11px]" id="receiptDate"></p>
+                </div>
+
+                <div class="space-y-1.5 mb-3 pb-3 border-b border-dashed border-gray-200">
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Pemesan:</span>
+                        <span class="font-bold text-gray-800" id="receiptName">-</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-gray-500">Metode:</span>
+                        <span class="font-semibold text-gray-800" id="receiptMethod">-</span>
+                    </div>
+                    <div id="receiptAddressRow" class="flex justify-between gap-4">
+                        <span class="text-gray-500 shrink-0">Alamat:</span>
+                        <span class="font-medium text-gray-800 text-right" id="receiptAddress">-</span>
+                    </div>
+                </div>
+
+                <div id="receiptItems" class="space-y-2 mb-3 pb-3 border-b border-dashed border-gray-200"></div>
+
+                <div class="space-y-1 text-xs">
+                    <div class="flex justify-between text-gray-500">
+                        <span>Subtotal</span>
+                        <span id="receiptSubtotal">Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-gray-500">
+                        <span>Biaya Ongkir</span>
+                        <span id="receiptDeliveryFee">Rp 5.000</span>
+                    </div>
+                    <div class="flex justify-between text-base font-extrabold text-gray-900 pt-2 border-t border-gray-200">
+                        <span>Total Bayar</span>
+                        <span class="text-red-600" id="receiptTotal">Rp 0</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 pt-3 border-t border-dashed border-gray-200 text-center text-[11px] text-gray-400">
+                    Silakan siapkan pembayaran tunai / QRIS saat pesanan tiba.
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-5 pb-1 space-y-2.5">
+            <button onclick="resetApp()" class="w-full bg-gray-900 hover:bg-gray-800 active:scale-95 text-white font-bold text-sm py-3.5 rounded-2xl shadow-md transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Buat Pesanan Baru</span>
+            </button>
+
+            <button onclick="sendReceiptToWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 active:scale-95 text-white font-bold text-sm py-3.5 rounded-2xl shadow-md transition-all flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Kirim Struk ke WhatsApp Penjual</span>
+            </button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    let cartItems = [];
+    let customerData = { nama: "", metode: "", alamat: "" };
+    let orderCounter = 1;
+    let lastReceiptSummary = null;
+    let toppingQty = { ceker: 0, kerupuk: 0 };
+
+    function formatRupiah(angka) {
+        return "Rp " + Number(angka).toLocaleString("id-ID");
+    }
+
+    function goToScreen(screenNumber) {
+        document.querySelectorAll(".screen").forEach((el) => el.classList.remove("active"));
+        const target = document.getElementById("screen-" + screenNumber);
+        if (target) {
+            target.classList.add("active");
+            target.scrollTop = 0;
+        }
+    }
+
+    function changeQty(delta) {
+        const input = document.getElementById("inputJumlah");
+        let currentVal = parseInt(input.value) || 1;
+        let nextVal = currentVal + delta;
+        if (nextVal < 1) nextVal = 1;
+        if (nextVal > 50) nextVal = 50;
+        input.value = nextVal;
+        updateLivePrice();
+    }
+
+    function updateLivePrice() {
+        const menuVal = document.getElementById("inputMenu").value;
+        const hargaMenu = parseInt(menuVal.split("|")[1], 10) || 0;
+        const jumlah = parseInt(document.getElementById("inputJumlah").value, 10) || 1;
+        const subtotal = hargaMenu * jumlah;
+        document.getElementById("liveSubtotal").innerText = formatRupiah(subtotal);
+    }
+
+    function toggleAddressField() {
+        const metode = document.getElementById("inputMetode").value;
+        const addressContainer = document.getElementById("addressContainer");
+        const addressInput = document.getElementById("inputAlamat");
+        const addressError = document.getElementById("addressError");
+
+        if (metode.includes("Pick Up")) {
+            addressContainer.classList.add("hidden");
+            addressInput.required = false;
+            addressInput.value = "";
+            addressError.classList.add("hidden");
+        } else {
+            addressContainer.classList.remove("hidden");
+            addressInput.required = true;
+        }
+    }
+
+    function handleOrderSubmit(event) {
+        event.preventDefault();
+
+        const nama = document.getElementById("inputNama").value.trim();
+        const menuRaw = document.getElementById("inputMenu").value;
+        const [namaMenu, hargaMenuStr] = menuRaw.split("|");
+        const hargaSatuan = parseInt(hargaMenuStr, 10) || 0;
+        const jumlah = parseInt(document.getElementById("inputJumlah").value, 10) || 1;
+        const metode = document.getElementById("inputMetode").value;
+        const alamatInput = document.getElementById("inputAlamat");
+        const addressError = document.getElementById("addressError");
+        const alamat = alamatInput.value.trim();
+
+        if (!nama) {
+            document.getElementById("inputNama").focus();
+            return;
+        }
+
+        if (metode.includes("Delivery") && alamat === "") {
+            addressError.classList.remove("hidden");
+            addressInput.focus();
+            return;
+        } else {
+            addressError.classList.add("hidden");
+        }
+
+        customerData = {
+            nama: nama,
+            metode: metode,
+            alamat: alamat || "-"
+        };
+
+        cartItems = [{
+            menu: namaMenu,
+            harga: hargaSatuan,
+            jumlah: jumlah,
+            total: hargaSatuan * jumlah
+        }];
+
+        toppingQty = { ceker: 0, kerupuk: 0 };
+        document.getElementById("toppingPickerBox").classList.add("hidden");
+        document.getElementById("toppingChoiceButtons").classList.remove("hidden");
+
+        renderCartPreview();
+        goToScreen(4);
+    }
+
+    function renderCartPreview() {
+        const box = document.getElementById("cartPreviewBox");
+        let html = "";
+        let totalSementara = 0;
+
+        cartItems.forEach((item, index) => {
+            totalSementara += item.total;
+            html += `<div class="flex justify-between">
+                <span>${index + 1}. ${item.menu} (x${item.jumlah})</span>
+                <span class="font-bold">${formatRupiah(item.total)}</span>
+            </div>`;
+        });
+
+        html += `<div class="border-t border-orange-200 pt-1.5 mt-1.5 flex justify-between font-extrabold text-red-600">
+            <span>Subtotal Sementara</span>
+            <span>${formatRupiah(totalSementara)}</span>
+        </div>`;
+
+        box.innerHTML = html;
+    }
+
+    function openToppingPicker() {
+        document.getElementById("qtyCeker").innerText = toppingQty.ceker;
+        document.getElementById("qtyKerupuk").innerText = toppingQty.kerupuk;
+        document.getElementById("toppingPickerBox").classList.remove("hidden");
+        document.getElementById("toppingChoiceButtons").classList.add("hidden");
+    }
+
+    function changeToppingQty(jenis, delta) {
+        const nextVal = Math.max(0, Math.min(20, (toppingQty[jenis] || 0) + delta));
+        toppingQty[jenis] = nextVal;
+        if (jenis === "ceker") {
+            document.getElementById("qtyCeker").innerText = nextVal;
+        } else {
+            document.getElementById("qtyKerupuk").innerText = nextVal;
+        }
+    }
+
+    function saveToppingOnly() {
+        // Hapus item topping lama jika pengguna mengubah pilihan topping
+        cartItems = cartItems.filter((item) => !item.isTopping);
+
+        if (toppingQty.ceker > 0) {
+            cartItems.push({
+                menu: "Topping Ceker",
+                harga: 2000,
+                jumlah: toppingQty.ceker,
+                total: 2000 * toppingQty.ceker,
+                isTopping: true
+            });
+        }
+
+        if (toppingQty.kerupuk > 0) {
+            cartItems.push({
+                menu: "Topping Kerupuk",
+                harga: 2000,
+                jumlah: toppingQty.kerupuk,
+                total: 2000 * toppingQty.kerupuk,
+                isTopping: true
+            });
+        }
+
+        renderCartPreview();
+        document.getElementById("toppingPickerBox").classList.add("hidden");
+        document.getElementById("toppingChoiceButtons").classList.remove("hidden");
+    }
+
+    function finishOrder() {
+        const orderId = "#MIE-" + String(orderCounter).padStart(3, "0");
+        const now = new Date();
+        const dateStr = now.toLocaleDateString("id-ID", {
+            day: "2-digit", month: "short", year: "numeric",
+            hour: "2-digit", minute: "2-digit"
+        });
+
+        document.getElementById("receiptOrderId").innerText = "Order " + orderId;
+        document.getElementById("receiptDate").innerText = dateStr;
+        document.getElementById("receiptName").innerText = customerData.nama;
+        document.getElementById("receiptMethod").innerText = customerData.metode;
+
+        const addressRow = document.getElementById("receiptAddressRow");
+        if (customerData.metode.includes("Delivery")) {
+            addressRow.classList.remove("hidden");
+            document.getElementById("receiptAddress").innerText = customerData.alamat;
+        } else {
+            addressRow.classList.add("hidden");
+        }
+
+        const itemsContainer = document.getElementById("receiptItems");
+        let itemsHtml = "";
+        let subtotal = 0;
+
+        cartItems.forEach((item) => {
+            subtotal += item.total;
+            itemsHtml += `
+                <div class="flex justify-between items-start">
+                    <div>
+                        <p class="font-bold text-gray-800">${item.menu}</p>
+                        <p class="text-[11px] text-gray-400">${item.jumlah} x ${formatRupiah(item.harga)}</p>
+                    </div>
+                    <span class="font-bold text-gray-800">${formatRupiah(item.total)}</span>
+                </div>
+            `;
+        });
+        itemsContainer.innerHTML = itemsHtml;
+
+        const ongkir = customerData.metode.includes("Delivery") ? 5000 : 0;
+        const grandTotal = subtotal + ongkir;
+
+        document.getElementById("receiptSubtotal").innerText = formatRupiah(subtotal);
+        document.getElementById("receiptDeliveryFee").innerText = formatRupiah(ongkir);
+        document.getElementById("receiptTotal").innerText = formatRupiah(grandTotal);
+
+        lastReceiptSummary = {
+            orderId,
+            dateStr,
+            nama: customerData.nama,
+            metode: customerData.metode,
+            alamat: customerData.alamat,
+            items: [...cartItems],
+            subtotal,
+            ongkir,
+            grandTotal
+        };
+
+        orderCounter++;
+        goToScreen(5);
+    }
+
+    function sendReceiptToWhatsApp() {
+        if (!lastReceiptSummary) return;
+
+        const nomorPenjual = "6285641169129";
+
+        const daftarItemTeks = lastReceiptSummary.items
+            .map((item, idx) => `${idx + 1}. ${item.menu} (${item.jumlah}x) = ${formatRupiah(item.total)}`)
+            .join("\n");
+
+        const barisAlamat = lastReceiptSummary.metode.includes("Delivery")
+            ? `*Alamat:* ${lastReceiptSummary.alamat}\n`
+            : "";
+
+        const pesan =
+`Halo Penjual Miyoline! Saya ingin konfirmasi pesanan baru:
+
+*No. Order:* ${lastReceiptSummary.orderId}
+*Waktu:* ${lastReceiptSummary.dateStr}
+*Nama:* ${lastReceiptSummary.nama}
+*Metode:* ${lastReceiptSummary.metode}
+${barisAlamat}
+*Rincian Pesanan:*
+${daftarItemTeks}
+
+*Subtotal:* ${formatRupiah(lastReceiptSummary.subtotal)}
+*Ongkir:* ${formatRupiah(lastReceiptSummary.ongkir)}
+*Total Bayar:* *${formatRupiah(lastReceiptSummary.grandTotal)}*
+
+Terima kasih!`;
+
+        const urlWA = `https://wa.me/${nomorPenjual}?text=${encodeURIComponent(pesan)}`;
+        window.open(urlWA, "_blank");
+    }
+
+    function resetApp() {
+        cartItems = [];
+        toppingQty = { ceker: 0, kerupuk: 0 };
+        customerData = { nama: "", metode: "", alamat: "" };
+        lastReceiptSummary = null;
+        document.getElementById("orderForm").reset();
+        document.getElementById("inputJumlah").value = 1;
+        document.getElementById("toppingPickerBox").classList.add("hidden");
+        document.getElementById("toppingChoiceButtons").classList.remove("hidden");
+        document.getElementById("addressError").classList.add("hidden");
+        toggleAddressField();
+        updateLivePrice();
+        goToScreen(1);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+        updateLivePrice();
+        toggleAddressField();
+    });
+</script>
+</body>
+</html>
+```
