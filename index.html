@@ -148,14 +148,14 @@
                 <h4 class="text-sm font-bold text-gray-700 mb-2">Daftar Topping:</h4>
                 <div class="grid grid-cols-2 gap-2.5 text-xs">
                     <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center gap-2.5">
-                        <span class="text-xl">🍗</span>
+                        <img src="foto3.png" alt="Ceker" class="w-11 h-11 rounded-lg object-cover shrink-0">
                         <div>
                             <p class="font-bold text-gray-800">Ceker</p>
                             <p class="font-semibold text-red-600">Rp 2.000</p>
                         </div>
                     </div>
                     <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center gap-2.5">
-                        <span class="text-xl">🍘</span>
+                        <img src="foto4.png" alt="Kerupuk" class="w-11 h-11 rounded-lg object-cover shrink-0">
                         <div>
                             <p class="font-bold text-gray-800">Kerupuk</p>
                             <p class="font-semibold text-red-600">Rp 2.000</p>
@@ -271,10 +271,11 @@
             <!-- Panel khusus pilih topping saja -->
             <div id="toppingPickerBox" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-left mb-5 space-y-3">
                 <p class="text-xs font-bold text-amber-900">Pilih Topping Tambahan:</p>
-                <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-amber-100">
+                <div class="flex items-center gap-2.5">
+                    <img src="foto3.png" alt="Ceker" class="w-9 h-9 rounded-lg object-cover">
                     <div>
-                        <p class="text-xs font-bold text-gray-800">🍗 Ceker</p>
-                        <p class="text-[11px] text-red-600 font-semibold">Rp 2.000 / porsi</p>
+                        <p class="text-xs sm:text-sm font-bold text-gray-800">Ceker</p>
+                        <p class="text-[11px] sm:text-xs text-red-600 font-semibold">Rp 2.000 / porsi</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="changeToppingQty('ceker', -1)" class="w-7 h-7 rounded-lg bg-gray-200 font-bold text-sm">-</button>
@@ -282,10 +283,11 @@
                         <button type="button" onclick="changeToppingQty('ceker', 1)" class="w-7 h-7 rounded-lg bg-amber-500 text-white font-bold text-sm">+</button>
                     </div>
                 </div>
-                <div class="flex items-center justify-between bg-white p-2.5 rounded-xl border border-amber-100">
+                <div class="flex items-center gap-2.5">
+                    <img src="foto4.png" alt="Kerupuk" class="w-9 h-9 rounded-lg object-cover">
                     <div>
-                        <p class="text-xs font-bold text-gray-800">🍘 Kerupuk</p>
-                        <p class="text-[11px] text-red-600 font-semibold">Rp 2.000 / porsi</p>
+                        <p class="text-xs sm:text-sm font-bold text-gray-800">Kerupuk</p>
+                        <p class="text-[11px] sm:text-xs text-red-600 font-semibold">Rp 2.000 / porsi</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="changeToppingQty('kerupuk', -1)" class="w-7 h-7 rounded-lg bg-gray-200 font-bold text-sm">-</button>
