@@ -1,4 +1,5 @@
-from datetime import datetime
+from datetime
+import datetime
 from urllib.parse import quote
 from flask import Flask, jsonify, render_template_string, request
 
@@ -677,7 +678,7 @@ def api_selesai():
     )
     baris_alamat = f"*Alamat:* {alamat}\n" if "Delivery" in metode else ""
     pesan_wa = (
-        f"Halo Penjual Mie Ayamku! Saya ingin konfirmasi pesanan baru:\n\n"
+        f"Halo Penjual Miyoline! Saya ingin konfirmasi pesanan baru:\n\n"
         f"*No. Order:* {order_id}\n"
         f"*Waktu:* {waktu}\n"
         f"*Nama:* {nama}\n"
