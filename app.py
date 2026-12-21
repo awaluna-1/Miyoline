@@ -1,9 +1,8 @@
-from datetime
-import datetime
+from datetime import datetime
 from urllib.parse import quote
 from flask import Flask, jsonify, render_template_string, request
 
-app = Flask(__name__, static_folder=".", static_url_path="")
+app = Flask(__name__)
 
 # Nomor WhatsApp Penjual (wajib diawali kode negara 62 tanpa + atau spasi)
 NOMOR_PENJUAL = "6285641169129"
