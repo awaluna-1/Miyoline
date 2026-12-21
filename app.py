@@ -86,7 +86,7 @@ HTML_TEMPLATE = """
 
         <div class="flex flex-col items-center text-center my-auto py-6">
             <div class="w-44 h-44 rounded-full overflow-hidden mb-6 shadow-xl border-4 border-white/30 bg-white/15">
-                <img src="/foto1.png" alt="Foto Mie Ayam" class="w-full h-full object-cover">
+                <img src="/static/foto1.png" alt="Foto Mie Ayam" class="w-full h-full object-cover">
             </div>
 
             <h1 class="text-4xl font-extrabold tracking-tight mb-2">Miyoline</h1>
@@ -130,7 +130,7 @@ HTML_TEMPLATE = """
             <div>
                 <div class="bg-white rounded-3xl p-4 shadow-sm border border-gray-100 mb-5">
                     <div class="relative rounded-2xl overflow-hidden bg-orange-100 h-44 flex items-center justify-center mb-4">
-                        <img src="/foto5.png" 
+                        <img src="/static/foto5.png" 
                              alt="Mie Ayam Spesial"
                              class="w-full h-full object-cover"
                              onerror="this.onerror=null; this.src='https://placehold.co/600x400/ea580c/ffffff?text=Pasang+Foto+Sendiri+(foto-mie-ayam.jpg)';">
@@ -160,7 +160,7 @@ HTML_TEMPLATE = """
                 <div class="grid grid-cols-1 gap-2.5 text-xs mb-4">
                     <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center justify-between">
                         <div class="flex items-center gap-2.5">
-                            <img src="/foto6.png" alt="Mie Ayam" class="w-11 h-11 rounded-lg object-cover shrink-0">
+                            <img src="/static/foto6.png" alt="Mie Ayam" class="w-11 h-11 rounded-lg object-cover shrink-0">
                             <div>
                                 <p class="font-bold text-gray-800">Mie Ayam</p>
                                 <p class="text-gray-500">Porsi hangat siap santap</p>
@@ -174,14 +174,14 @@ HTML_TEMPLATE = """
                 <h4 class="text-sm font-bold text-gray-700 mb-2">Daftar Topping:</h4>
                 <div class="grid grid-cols-2 gap-2.5 text-xs">
                     <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center gap-2.5">
-                        <img src="/foto3.png" alt="Ceker" class="w-11 h-11 rounded-lg object-cover shrink-0">
+                        <img src="/static/foto3.png" alt="Ceker" class="w-11 h-11 rounded-lg object-cover shrink-0">
                         <div>
                             <p class="font-bold text-gray-800">Ceker</p>
                             <p class="font-semibold text-red-600">Rp 2.000</p>
                         </div>
                     </div>
                     <div class="bg-white p-3 rounded-xl border border-gray-200 flex items-center gap-2.5">
-                        <img src="/foto4.png" alt="Kerupuk" class="w-11 h-11 rounded-lg object-cover shrink-0">
+                        <img src="/static/foto4.png" alt="Kerupuk" class="w-11 h-11 rounded-lg object-cover shrink-0">
                         <div>
                             <p class="font-bold text-gray-800">Kerupuk</p>
                             <p class="font-semibold text-red-600">Rp 2.000</p>
@@ -298,7 +298,7 @@ HTML_TEMPLATE = """
             <div id="toppingPickerBox" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-left mb-5 space-y-3">
                 <p class="text-xs font-bold text-amber-900">Pilih Topping Tambahan:</p>
                 <div class="flex items-center gap-2.5">
-                    <img src="/foto3.png" alt="Ceker" class="w-9 h-9 rounded-lg object-cover">
+                    <img src="/static/foto3.png" alt="Ceker" class="w-9 h-9 rounded-lg object-cover">
                     <div>
                         <p class="text-xs sm:text-sm font-bold text-gray-800">Ceker</p>
                         <p class="text-[11px] sm:text-xs text-red-600 font-semibold">Rp 2.000 / porsi</p>
@@ -310,7 +310,7 @@ HTML_TEMPLATE = """
                     </div>
                 </div>
                 <div class="flex items-center gap-2.5">
-                    <img src="/foto4.png" alt="Kerupuk" class="w-9 h-9 rounded-lg object-cover">
+                    <img src="/static/foto4.png" alt="Kerupuk" class="w-9 h-9 rounded-lg object-cover">
                     <div>
                         <p class="text-xs sm:text-sm font-bold text-gray-800">Kerupuk</p>
                         <p class="text-[11px] sm:text-xs text-red-600 font-semibold">Rp 2.000 / porsi</p>
