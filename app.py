@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 from flask import Flask, jsonify, render_template_string, request
 
@@ -668,7 +668,8 @@ def api_selesai():
 
     hasil = hitung_pesanan(data)
     order_id = f"#MIE-{order_counter:03d}"
-    waktu = datetime.now().strftime("%d %b %Y, %H:%M")
+    wib = timezone(timedelta(hours=7))
+    waktu = datetime.now(wib).strftime("%d %b %Y, %H:%M WIB")
     order_counter += 1
 
     rincian_teks = "\n".join(
